@@ -141,7 +141,7 @@ func (s *Server) Start(errChan chan error) (int, error) {
 		Handler: proxyHandler,
 		TLSConfig: &tls.Config{
 			PreferServerCipherSuites: true,
-			CurvePreferences:         []tls.CurveID{tls.CurveP521, tls.CurveP384, tls.CurveP256},
+			CurvePreferences:         []tls.CurveID{tls.SecP256r1MLKEM768, tls.CurveP521, tls.CurveP384, tls.CurveP256},
 			Certificates:             []tls.Certificate{cert},
 			NextProtos:               []string{"h2", "http/1.1"},
 			KeyLogWriter:             keyLogWriter,
